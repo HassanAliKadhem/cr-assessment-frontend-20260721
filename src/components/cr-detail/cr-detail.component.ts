@@ -58,14 +58,18 @@ export class CrDetailComponent implements OnInit {
 		return this.detail?.audit.sort((a, b) => a.at.localeCompare(b.at)) ?? [];
 	}
 
+	get isApprover(): boolean {
+		console.log(this.session.user.policies);
+		return this.session.user.policies.some((p) => p === "cr_a_o") && this.session.user.orgCode == this.detail.orgCode;
+	}
+
 	/** Whether the current user may approve the loaded CR. */
 	get canApprove(): boolean {
-		// NOTE: this only looks at the CR status. The UI must also respect the user's permissions.
-		return this.detail?.status === 'PENDING_APPROVAL';
+		return this.detail?.status === 'PENDING_APPROVAL' && this.isApprover;
 	}
 
 	get canReject(): boolean {
-		return this.detail?.status === 'PENDING_APPROVAL';
+		return this.detail?.status === 'PENDING_APPROVAL' && this.isApprover;
 	}
 
 	fmt(amount: number): string {
