@@ -28,7 +28,7 @@ export class CrDetailComponent implements OnInit {
 	// TODO: add validation so the form is invalid until a reason is entered.
 	rejectControl = new FormControl('', { nonNullable: true });
 
-	constructor(private readonly api: CrApiService, private readonly session: SessionService) {}
+	constructor(private readonly api: CrApiService, private readonly session: SessionService) { }
 
 	ngOnInit(): void {
 		void this.load();
@@ -55,8 +55,7 @@ export class CrDetailComponent implements OnInit {
 
 	/** Approval timeline, oldest-first. */
 	get timeline(): TimelineEntry[] {
-		// TODO: return the audit entries ordered chronologically (oldest first).
-		return this.detail?.audit ?? [];
+		return this.detail?.audit.sort((a, b) => a.at.localeCompare(b.at)) ?? [];
 	}
 
 	/** Whether the current user may approve the loaded CR. */
