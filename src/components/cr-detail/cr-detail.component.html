@@ -54,7 +54,7 @@
 			<button type="button" class="cr-actions__approve" [disabled]="!canApprove || submitting" (click)="approve()">
 				Approve
 			</button>
-			<button type="button" class="cr-actions__approve" [disabled]="!canApprove || submitting" (click)="approveFail()">
+			<button type="button" class="cr-actions__approve fail-button" [disabled]="!canApprove || submitting" (click)="approveFail()">
 				Approve (Fail Test)
 			</button>
 
@@ -68,6 +68,9 @@
 				</p>
 				<button type="button" class="cr-actions__reject-btn" [disabled]="!canReject || submitting || rejectControl.invalid" (click)="reject()">
 					Reject
+				</button>
+				<button type="button" class="cr-actions__reject-btn fail-button" [disabled]="!canReject || submitting || rejectControl.invalid" (click)="rejectFail()">
+					Reject (Fail Test)
 				</button>
 			</div>
 		</section>

@@ -55,3 +55,7 @@ button:disabled {
 .cr-diff__row[data-kind='removed'] {
 	background: #fdecea;
 }
+
+.fail-button {
+	margin-inline-start: 0.5rem;
+}

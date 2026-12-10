@@ -99,6 +99,11 @@ export class CrDetailComponent implements OnInit, OnChanges {
 		}
 	}
 
+	async rejectFail(): Promise<void> {
+		this.api.failNext = true;
+		await this.reject();
+	}
+
 	async reject(): Promise<void> {
 		this.rejectControl.markAsTouched();
 		if (this.rejectControl.invalid) {
