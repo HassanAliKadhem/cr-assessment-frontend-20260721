@@ -87,7 +87,15 @@ export class CrDetailComponent implements OnInit, OnChanges {
 		await this.approve();
 	}
 
+	async approveSlow(): Promise<void> {
+		this.api.latencyMs = 3000;
+		await this.approve();
+		this.api.latencyMs = 0;
+	}
+
 	async approve(): Promise<void> {
+		this.submitting = true;
+		this.actionError = undefined;
 		try {
 			let details = await this.api.approve(this.session.user, this.id, (new Date()).toISOString());
 			// console.log(details);
@@ -96,6 +104,8 @@ export class CrDetailComponent implements OnInit, OnChanges {
 		} catch (error) {
 			console.error(error);
 			this.actionError = "Error: " + (error as Error).message;
+		} finally {
+			this.submitting = false;
 		}
 	}
 
@@ -104,18 +114,28 @@ export class CrDetailComponent implements OnInit, OnChanges {
 		await this.reject();
 	}
 
+	async rejectSlow(): Promise<void> {
+		this.api.latencyMs = 3000;
+		await this.reject();
+		this.api.latencyMs = 0;
+	}
+
 	async reject(): Promise<void> {
 		this.rejectControl.markAsTouched();
 		if (this.rejectControl.invalid) {
 			return;
 		}
+		this.submitting = true;
+		this.actionError = undefined;
 		try {
 			await this.api.reject(this.session.user, this.id, (new Date()).toISOString(), this.rejectControl.value);
-			this.load();
+			await this.load();
 			this.changed.emit();
 		} catch (error) {
 			console.error(error);
 			this.actionError = "Error: " + (error as Error).message;
+		} finally {
+			this.submitting = false;
 		}
 	}
 }

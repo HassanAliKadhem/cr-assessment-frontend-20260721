@@ -23,6 +23,7 @@ For the reason validation, I used the existing <p> tag with error text, I used t
 I added the code to approve the CR. I also added a new button to test approve fail, I called the approve() function in the mock API. if the request is secussful then I call the load function in the component to get the new details from the API. I also added an EventEmitter so that I can refresh the cr list as well with the new details. I connected the emitter in the app.component.html template. if the request fails I use the pre-made action error <p> tag in the template to show the error
 For the reject code I used a similar method as the approve. Also I check if the reason for rejection validator is good.
 I also added a button to test CR reject fail
+Then I added buttons to test slow API responses. I used the existing submitting variable and then added processing text to the page that shows if submitting, the buttons were already coded to disable themselves if submitting is true.
 
 ## 2. Component & state model
 <!-- The screens, the view-state each component exposes, and how data flows from the mock API into the
