@@ -21,6 +21,8 @@ I used the sort() function in Typescript to sort the timeline from oldest to new
 I added a function that checks the user's policies and looks for approver policy "cr_a_o", it also checks that the org code matches the CR, i then used that function in canApprove() and canReject() functions to disable the buttons for users who don't have permission.
 For the reason validation, I used the existing <p> tag with error text, I used the built-in Angular form validator and added it to the form control. The button was already coded to disable itself when the form control is invalid
 I added the code to approve the CR. I also added a new button to test approve fail, I called the approve() function in the mock API. if the request is secussful then I call the load function in the component to get the new details from the API. I also added an EventEmitter so that I can refresh the cr list as well with the new details. I connected the emitter in the app.component.html template. if the request fails I use the pre-made action error <p> tag in the template to show the error
+For the reject code I used a similar method as the approve. Also I check if the reason for rejection validator is good.
+I also added a button to test CR reject fail
 
 ## 2. Component & state model
 <!-- The screens, the view-state each component exposes, and how data flows from the mock API into the
