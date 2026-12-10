@@ -100,12 +100,17 @@ export class CrDetailComponent implements OnInit, OnChanges {
 	}
 
 	async reject(): Promise<void> {
-		// TODO: require a valid rejectControl, then perform the reject action through the API and
-		//       reflect the outcome in the view.
 		this.rejectControl.markAsTouched();
 		if (this.rejectControl.invalid) {
 			return;
 		}
-		throw new Error('reject() not implemented');
+		try {
+			await this.api.reject(this.session.user, this.id, (new Date()).toISOString(), this.rejectControl.value);
+			this.load();
+			this.changed.emit();
+		} catch (error) {
+			console.error(error);
+			this.actionError = "Error: " + (error as Error).message;
+		}
 	}
 }
