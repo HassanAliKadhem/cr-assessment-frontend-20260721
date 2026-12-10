@@ -30,4 +30,24 @@ describe('CrListComponent', () => {
 		expect(fixture.nativeElement.querySelector('.cr-list__empty')).not.toBeNull();
 		expect(fixture.nativeElement.querySelector('.cr-list__table')).toBeNull();
 	});
+
+	it('filters rows by status', async () => {
+		const fixture = await render(users.approver);
+		fixture.detectChanges();
+		expect(fixture.nativeElement.querySelectorAll('.cr-list__row').length).toBe(3);
+		const statuses = () =>
+			Array.from(fixture.nativeElement.querySelectorAll('.cr-status')).map((el: any) => el.textContent.trim());
+
+		fixture.componentInstance.onFilterChange('DRAFT');
+		fixture.detectChanges();
+		expect(statuses()).toEqual(['DRAFT']);
+
+		fixture.componentInstance.onFilterChange('APPLIED');
+		fixture.detectChanges();
+		expect(statuses()).toEqual(['APPLIED']);
+
+		fixture.componentInstance.onFilterChange('ALL');
+		fixture.detectChanges();
+		expect(fixture.nativeElement.querySelectorAll('.cr-list__row').length).toBe(3);
+	});
 });

@@ -25,6 +25,10 @@ For the reject code I used a similar method as the approve. Also I check if the 
 I also added a button to test CR reject fail
 Then I added buttons to test slow API responses. I used the existing submitting variable and then added processing text to the page that shows if submitting, the buttons were already coded to disable themselves if submitting is true.
 
+- Task 5:
+I added a test to check the status filter. I change the filter value in the test and then check that all the CRs have the selected status
+Second test that I added was to test the CR details not updating bug, it will change the CR from the list. And then check if the details section has changed
+
 ## 2. Component & state model
 <!-- The screens, the view-state each component exposes, and how data flows from the mock API into the
 template. -->
@@ -50,6 +54,9 @@ template. -->
 ## 6. Where I used AI
 - I used AI to fix the bug with the CR list, it implemented an EventEmitter to change the CR in the details section when you click on a CR in the list
 - I used AI to implement the EventEmitter that refreshes the CR list when it's status is updated
+- I used AI to create the test for the changing the selected CR. to make sure the bug is fixed for real
 
 ## 7. What I'd improve with more time
--
+- I would add an animated loading indicator to the approve and reject buttons
+- I would add an animated skeleton the list and details when they are loading
+- I would add colors to the CR statuses
