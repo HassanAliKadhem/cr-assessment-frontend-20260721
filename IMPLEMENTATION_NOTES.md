@@ -5,6 +5,8 @@
 
 ## 1. What I changed
 <!-- Grouped by task: bugs fixed and features implemented (component + template). -->
+- Bug fixes:
+I noticied a bug in the application, when I clicked on a CR in the list, the details section on the right didn't update. The list item were calling the function to update the state, it was using an EventEmitter<String>. But, the details component was not calling its load function again to get the details of the new selected CR. I used ngOnChanges() function built into Angular, which is called whenever a change is detected. I check if the change was the CR id and call the load() function to get the new details.
 
 - Task 1:
 I updated the boolean for the changed check. before it only checked the price, i updated it to also check the quantity of the items
