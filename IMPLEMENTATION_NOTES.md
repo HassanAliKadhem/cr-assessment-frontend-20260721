@@ -28,6 +28,8 @@ Then I added buttons to test slow API responses. I used the existing submitting 
 - Task 5:
 I added a test to check the status filter. I change the filter value in the test and then check that all the CRs have the selected status
 Second test that I added was to test the CR details not updating bug, it will change the CR from the list. And then check if the details section has changed
+Added test to make sure the reject CR button is disabled when the reason is empty
+Added test to check Reject is working when you add a reason, and then the page is updated with the new information
 
 ## 2. Component & state model
 <!-- The screens, the view-state each component exposes, and how data flows from the mock API into the

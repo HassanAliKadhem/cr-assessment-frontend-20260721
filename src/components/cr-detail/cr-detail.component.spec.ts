@@ -31,4 +31,28 @@ describe('CrDetailComponent', () => {
 		const approveBtn: HTMLButtonElement = fixture.nativeElement.querySelector('.cr-actions__approve');
 		expect(approveBtn.disabled).toBe(true);
 	});
+
+	it('check that reject requires a reason and button is disabled', async () => {
+		const fixture = await render(users.approver, 'CR-1');
+		await fixture.componentInstance.reject();
+		fixture.detectChanges();
+		expect(fixture.componentInstance.rejectControl.invalid).toBe(true);
+		expect(fixture.nativeElement.querySelector(".cr-actions__reject-btn").disabled).toBe(true);
+	});
+
+	it('rejects when a reason is provided', async () => {
+		const fixture = await render(users.approver, 'CR-1');
+		fixture.nativeElement.querySelector('.cr-actions__reason').value = 'Not approved';
+		fixture.nativeElement.querySelector('.cr-actions__reason').dispatchEvent(new Event('input', { bubbles: true }));
+		fixture.detectChanges();
+		await flush();
+		fixture.detectChanges();
+		fixture.nativeElement.querySelector('.cr-actions__reject-btn').click();
+		await flush();
+		fixture.detectChanges();
+		expect(fixture.componentInstance.actionError).toBeUndefined();
+		await flush();
+		fixture.detectChanges();
+		expect(fixture.nativeElement.querySelector('.cr-status').textContent.trim()).toBe('REJECTED');
+	});
 });
