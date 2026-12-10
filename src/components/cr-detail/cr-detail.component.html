@@ -54,6 +54,9 @@
 			<button type="button" class="cr-actions__approve" [disabled]="!canApprove || submitting" (click)="approve()">
 				Approve
 			</button>
+			<button type="button" class="cr-actions__approve" [disabled]="!canApprove || submitting" (click)="approveFail()">
+				Approve (Fail Test)
+			</button>
 
 			<div class="cr-actions__reject" *ngIf="canReject">
 				<label>

@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CrApiService } from '../../api/cr-api.service';
@@ -21,6 +21,7 @@ import { formatMoney } from '../../common/money.util';
 })
 export class CrDetailComponent implements OnInit, OnChanges {
 	@Input() id!: string;
+	@Output() changed = new EventEmitter<void>();
 
 	state: ViewState<CrDetail> = idle();
 	submitting = false;
@@ -81,9 +82,21 @@ export class CrDetailComponent implements OnInit, OnChanges {
 		return this.detail ? formatMoney(amount, this.detail.currency) : String(amount);
 	}
 
+	async approveFail(): Promise<void> {
+		this.api.failNext = true;
+		await this.approve();
+	}
+
 	async approve(): Promise<void> {
-		// TODO: perform the approve action through the API and reflect the outcome in the view.
-		throw new Error('approve() not implemented');
+		try {
+			let details = await this.api.approve(this.session.user, this.id, (new Date()).toISOString());
+			// console.log(details);
+			this.load();
+			this.changed.emit();
+		} catch (error) {
+			console.error(error);
+			this.actionError = "Error: " + (error as Error).message;
+		}
 	}
 
 	async reject(): Promise<void> {

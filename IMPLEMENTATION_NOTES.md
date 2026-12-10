@@ -20,6 +20,7 @@ First it will not change the rows if status chosen is "ALL", else it will modify
 I used the sort() function in Typescript to sort the timeline from oldest to newest. The dateTime is stored as an ISO string so I didn't need to convert it to number or dateTime object I could just compare the strings directly, I used localeCompare() function.
 I added a function that checks the user's policies and looks for approver policy "cr_a_o", it also checks that the org code matches the CR, i then used that function in canApprove() and canReject() functions to disable the buttons for users who don't have permission.
 For the reason validation, I used the existing <p> tag with error text, I used the built-in Angular form validator and added it to the form control. The button was already coded to disable itself when the form control is invalid
+I added the code to approve the CR. I also added a new button to test approve fail, I called the approve() function in the mock API. if the request is secussful then I call the load function in the component to get the new details from the API. I also added an EventEmitter so that I can refresh the cr list as well with the new details. I connected the emitter in the app.component.html template. if the request fails I use the pre-made action error <p> tag in the template to show the error
 
 ## 2. Component & state model
 <!-- The screens, the view-state each component exposes, and how data flows from the mock API into the
@@ -44,7 +45,8 @@ template. -->
 -
 
 ## 6. Where I used AI
--
+- I used AI to fix the bug with the CR list, it implemented an EventEmitter to change the CR in the details section when you click on a CR in the list
+- I used AI to implement the EventEmitter that refreshes the CR list when it's status is updated
 
 ## 7. What I'd improve with more time
 -
