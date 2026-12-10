@@ -18,7 +18,8 @@ First it will not change the rows if status chosen is "ALL", else it will modify
 
 - Task 3:
 I used the sort() function in Typescript to sort the timeline from oldest to newest. The dateTime is stored as an ISO string so I didn't need to convert it to number or dateTime object I could just compare the strings directly, I used localeCompare() function.
-I added a function that checks the user's policies and looks for approver policy "cr_a_o", it also checks that the org code matches the CR, i then used that function in canApprove() and canReject() functions to disable the buttons for users who don't have permission
+I added a function that checks the user's policies and looks for approver policy "cr_a_o", it also checks that the org code matches the CR, i then used that function in canApprove() and canReject() functions to disable the buttons for users who don't have permission.
+For the reason validation, I used the existing <p> tag with error text, I used the built-in Angular form validator and added it to the form control. The button was already coded to disable itself when the form control is invalid
 
 ## 2. Component & state model
 <!-- The screens, the view-state each component exposes, and how data flows from the mock API into the

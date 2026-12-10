@@ -1,6 +1,6 @@
 import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CrApiService } from '../../api/cr-api.service';
 import { SessionService } from '../../session/session.service';
 import { CrDetail, TimelineEntry } from '../../models/cr.models';
@@ -25,8 +25,7 @@ export class CrDetailComponent implements OnInit, OnChanges {
 	state: ViewState<CrDetail> = idle();
 	submitting = false;
 	actionError?: string;
-	// TODO: add validation so the form is invalid until a reason is entered.
-	rejectControl = new FormControl('', { nonNullable: true });
+	rejectControl = new FormControl('', { nonNullable: true, validators: [Validators.required] });
 
 	constructor(private readonly api: CrApiService, private readonly session: SessionService) { }
 
@@ -90,6 +89,10 @@ export class CrDetailComponent implements OnInit, OnChanges {
 	async reject(): Promise<void> {
 		// TODO: require a valid rejectControl, then perform the reject action through the API and
 		//       reflect the outcome in the view.
+		this.rejectControl.markAsTouched();
+		if (this.rejectControl.invalid) {
+			return;
+		}
 		throw new Error('reject() not implemented');
 	}
 }
