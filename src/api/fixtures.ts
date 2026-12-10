@@ -6,6 +6,7 @@ export const users: Record<string, ReqUser> = {
 	approver: { id: 'mona', orgCode: 'org-alpha', policies: ['cr_r_o', 'cr_a_o'] },
 	viewer: { id: 'val', orgCode: 'org-alpha', policies: ['cr_r_o'] },
 	otherOrg: { id: 'bob', orgCode: 'org-beta', policies: ['cr_r_o', 'cr_a_o'] },
+	hasan: { id: 'hasan', orgCode: 'org-c', policies: ['cr_r_o'] },
 };
 
 export const summaries: CrSummary[] = [
