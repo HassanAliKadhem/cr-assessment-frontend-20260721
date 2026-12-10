@@ -10,6 +10,14 @@
 I updated the boolean for the changed check. before it only checked the price, i updated it to also check the quantity of the items
 I added a function that checks the user's policies and looks for approver policy "cr_a_o", it also checks that the org code matches the CR, i then used that function in canApprove() and canReject() functions to disable the buttons for users who don't have permission
 
+- Task 2:
+The filter dropdown was already created, I just updated visibleRows() to filter the rows based on the status dropdown value.
+First it will not change the rows if status chosen is "ALL", else it will modify the array using filter() function to only return the rows matching the chosen status
+
+- Task 3:
+I used the sort() function in Typescript to sort the timeline from oldest to newest. The dateTime is stored as an ISO string so I didn't need to convert it to number or dateTime object I could just compare the strings directly, I used localeCompare() function.
+I added a function that checks the user's policies and looks for approver policy "cr_a_o", it also checks that the org code matches the CR, i then used that function in canApprove() and canReject() functions to disable the buttons for users who don't have permission
+
 ## 2. Component & state model
 <!-- The screens, the view-state each component exposes, and how data flows from the mock API into the
 template. -->
