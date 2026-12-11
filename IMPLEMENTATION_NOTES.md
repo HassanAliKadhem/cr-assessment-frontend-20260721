@@ -5,7 +5,7 @@
 
 ## 1. What I changed
 - Bug fixes:
-I noticied a bug in the application, when I clicked on a CR in the list, the details section on the right didn't update. The list item were calling the function to update the state, it was using an EventEmitter<String>. But, the details component was not calling its load function again to get the details of the new selected CR. I used ngOnChanges() function built into Angular, which is called whenever a change is detected. I check if the change was the CR id and call the load() function to get the new details.
+I noticed a bug in the application, when I clicked on a CR in the list, the details section on the right didn't update. The list item were calling the function to update the state, it was using an EventEmitter<String>. But, the details component was not calling its load function again to get the details of the new selected CR. I used ngOnChanges() function built into Angular, which is called whenever a change is detected. I check if the change was the CR id and call the load() function to get the new details.
 
 - Task 1:
 I updated the boolean for the changed check. before it only checked the price, i updated it to also check the quantity of the items
@@ -16,10 +16,10 @@ The filter dropdown was already created, I just updated visibleRows() to filter 
 First it will not change the rows if status chosen is "ALL", else it will modify the array using filter() function to only return the rows matching the chosen status
 
 - Task 3:
-I used the sort() function in Typescript to sort the timeline from oldest to newest. The dateTime is stored as an ISO string so I didn't need to convert it to number or dateTime object I could just compare the strings directly, I used localeCompare() function.
+I used the sort() function in TypeScript to sort the timeline from oldest to newest. The dateTime is stored as an ISO string so I didn't need to convert it to number or dateTime object I could just compare the strings directly, I used localeCompare() function.
 I added a function that checks the user's policies and looks for approver policy "cr_a_o", it also checks that the org code matches the CR, i then used that function in canApprove() and canReject() functions to disable the buttons for users who don't have permission.
 For the reason validation, I used the existing <p> tag with error text, I used the built-in Angular form validator and added it to the form control. The button was already coded to disable itself when the form control is invalid
-I added the code to approve the CR. I also added a new button to test approve fail, I called the approve() function in the mock API. if the request is secussful then I call the load function in the component to get the new details from the API. I also added an EventEmitter so that I can refresh the cr list as well with the new details. I connected the emitter in the app.component.html template. if the request fails I use the pre-made action error <p> tag in the template to show the error
+I added the code to approve the CR. I also added a new button to test approve fail, I called the approve() function in the mock API. if the request is successful then I call the load function in the component to get the new details from the API. I also added an EventEmitter so that I can refresh the CR list as well with the new details. I connected the emitter in the app.component.html template. if the request fails I use the pre-made action error <p> tag in the template to show the error
 For the reject code I used a similar method as the approve. Also I check if the reason for rejection validator is good.
 I also added a button to test CR reject fail
 Then I added buttons to test slow API responses. I used the existing submitting variable and then added processing text to the page that shows if submitting, the buttons were already coded to disable themselves if submitting is true.
@@ -44,14 +44,15 @@ template. -->
 |---|---|
 
 ## 4. Testing strategy
-<!-- What you tested (component/DOM vs pure) and why; what you deliberately skipped given the budget. -->
-
--
+- I added tests for all my changes. I tested the approve buttons with the fail and the slow version. I tested that error and loading messages show correctly
+- I focused on testing by using the DOM elements to make sure they are also working and not just the functions
 
 ## 5. Assumptions
 <!-- Where the requirements left room for interpretation, the calls you made and why. -->
 
--
+- I chose to add extra buttons in the CR details to test the API fail and slow API responses
+- I chose to use the existing <p> to show the API fail error message, and I added a second tag for the loading indicator for the slow API responses
+- Also there were no instructions about the bug with the CR list. I fixed it.
 
 ## 6. Where I used AI
 - I used AI to fix the bug with the CR list, it implemented an EventEmitter to change the CR in the details section when you click on a CR in the list
