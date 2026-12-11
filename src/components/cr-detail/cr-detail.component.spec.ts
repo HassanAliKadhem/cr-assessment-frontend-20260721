@@ -101,4 +101,25 @@ describe('CrDetailComponent', () => {
 		fixture.detectChanges();
 		expect(fixture.nativeElement.querySelector('.cr-status').textContent.trim()).toBe('REJECTED');
 	}, 10000);
+
+	it('show error message when approve fails', async () => {
+		const fixture = await render(users.approver, 'CR-1');
+		fixture.nativeElement.querySelectorAll('.cr-actions__approve')[1].click();
+		await flush();
+		fixture.detectChanges();
+		expect(fixture.componentInstance.actionError).toBeDefined();
+	});
+
+	it('show error message when reject fails', async () => {
+		const fixture = await render(users.approver, 'CR-1');
+		fixture.nativeElement.querySelector('.cr-actions__reason').value = 'Not approved';
+		fixture.nativeElement.querySelector('.cr-actions__reason').dispatchEvent(new Event('input', { bubbles: true }));
+		fixture.detectChanges();
+		await flush();
+		fixture.detectChanges();
+		fixture.nativeElement.querySelectorAll('.cr-actions__reject-btn')[1].click();
+		await flush();
+		fixture.detectChanges();
+		expect(fixture.componentInstance.actionError).toBeDefined();
+	});
 });

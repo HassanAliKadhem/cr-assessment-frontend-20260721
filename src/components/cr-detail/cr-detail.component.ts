@@ -102,7 +102,7 @@ export class CrDetailComponent implements OnInit, OnChanges {
 			this.load();
 			this.changed.emit();
 		} catch (error) {
-			console.error(error);
+			// console.error(error);
 			this.actionError = "Error: " + (error as Error).message;
 		} finally {
 			this.submitting = false;
@@ -132,7 +132,7 @@ export class CrDetailComponent implements OnInit, OnChanges {
 			await this.load();
 			this.changed.emit();
 		} catch (error) {
-			console.error(error);
+			// console.error(error);
 			this.actionError = "Error: " + (error as Error).message;
 		} finally {
 			this.submitting = false;
