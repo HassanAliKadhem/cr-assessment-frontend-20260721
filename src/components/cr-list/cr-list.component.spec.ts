@@ -49,5 +49,9 @@ describe('CrListComponent', () => {
 		fixture.componentInstance.onFilterChange('ALL');
 		fixture.detectChanges();
 		expect(fixture.nativeElement.querySelectorAll('.cr-list__row').length).toBe(3);
+
+		fixture.componentInstance.onFilterChange('REJECTED');
+		fixture.detectChanges();
+		expect(fixture.nativeElement.querySelectorAll('.cr-list__row').length).toBe(0);
 	});
 });
