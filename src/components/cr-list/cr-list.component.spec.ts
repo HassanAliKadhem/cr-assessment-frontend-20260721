@@ -54,4 +54,10 @@ describe('CrListComponent', () => {
 		fixture.detectChanges();
 		expect(fixture.nativeElement.querySelectorAll('.cr-list__row').length).toBe(0);
 	});
+
+	it('hasan user has shows no CRs', async () => {
+		const fixture = await render(users.hasan);
+		fixture.detectChanges();
+		expect(fixture.nativeElement.querySelectorAll('.cr-list__row').length).toBe(0);
+	});
 });
