@@ -32,10 +32,8 @@ Added test to check Reject is working when you add a reason, and then the page i
 Then I added a test for approving the CR. it clicks the approve button and then checks that the status changed to APPROVED
 
 ## 2. Component & state model
-<!-- The screens, the view-state each component exposes, and how data flows from the mock API into the
-template. -->
-
--
+- We have the list screen and the details screen, they both use ViewState. in the list screen receives the data from the mock API through the load() function which is called on component initilization, and then we set the state variable to error or loaded with the data, the template uses *ngFor="let cr of visibleRows" to call the visibleRows function and load and iterate through the rows and render them in the DOM
+- The details view also calls a load() function when the component is initialized, in the details template *ngFor="let row of diff" is used to load the diff rows, and similarly *ngFor="let entry of timeline" is used for loading the timeline into the template. the approve button uses [disabled]="!canApprove || submitting" to disable the button if canApprove returns false or submitting is true. The reject button uses a similar method to block access
 
 ## 3. Invariants I keep
 | Invariant | How / where |
