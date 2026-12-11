@@ -52,6 +52,7 @@ Then I added a test for approving the CR. it clicks the approve button and then 
 - I chose to add extra buttons in the CR details to test the API fail and slow API responses
 - I chose to use the existing <p> to show the API fail error message, and I added a second tag for the loading indicator for the slow API responses
 - Also there were no instructions about the bug with the CR list. I fixed it.
+- I noticed the delta of the total cost of the CR at the top and I thought that it would be good to also show the delta of the price of each SKU. I only needed to change the template to add this feature since the data needed is already there
 
 ## 6. Where I used AI
 - I used AI to fix the bug with the CR list, it implemented an EventEmitter to change the CR in the details section when you click on a CR in the list
