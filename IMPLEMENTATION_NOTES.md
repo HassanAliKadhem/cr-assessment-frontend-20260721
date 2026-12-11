@@ -7,6 +7,9 @@
 - Bug fixes:
 I noticed a bug in the application, when I clicked on a CR in the list, the details section on the right didn't update. The list item were calling the function to update the state, it was using an EventEmitter<String>. But, the details component was not calling its load function again to get the details of the new selected CR. I used ngOnChanges() function built into Angular, which is called whenever a change is detected. I check if the change was the CR id and call the load() function to get the new details.
 
+- Task 0:
+There is one screen on the left we have the CR list and the details of the selected CR on the right. State management is done using the Angular EventEmitter, it's used for the selected CR. but for the selected user the app is reloaded and the user is using SessionService and is injected as a dependency, the Mock API is also injected
+
 - Task 1:
 I updated the boolean for the changed check. before it only checked the price, i updated it to also check the quantity of the items
 I added a function that checks the user's policies and looks for approver policy "cr_a_o", it also checks that the org code matches the CR, i then used that function in canApprove() and canReject() functions to disable the buttons for users who don't have permission
