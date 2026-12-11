@@ -4,7 +4,6 @@
 > instructions before submitting.
 
 ## 1. What I changed
-<!-- Grouped by task: bugs fixed and features implemented (component + template). -->
 - Bug fixes:
 I noticied a bug in the application, when I clicked on a CR in the list, the details section on the right didn't update. The list item were calling the function to update the state, it was using an EventEmitter<String>. But, the details component was not calling its load function again to get the details of the new selected CR. I used ngOnChanges() function built into Angular, which is called whenever a change is detected. I check if the change was the CR id and call the load() function to get the new details.
 
@@ -30,6 +29,7 @@ I added a test to check the status filter. I change the filter value in the test
 Second test that I added was to test the CR details not updating bug, it will change the CR from the list. And then check if the details section has changed
 Added test to make sure the reject CR button is disabled when the reason is empty
 Added test to check Reject is working when you add a reason, and then the page is updated with the new information
+Then I added a test for approving the CR. it clicks the approve button and then checks that the status changed to APPROVED
 
 ## 2. Component & state model
 <!-- The screens, the view-state each component exposes, and how data flows from the mock API into the

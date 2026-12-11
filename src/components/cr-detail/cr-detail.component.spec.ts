@@ -55,4 +55,15 @@ describe('CrDetailComponent', () => {
 		fixture.detectChanges();
 		expect(fixture.nativeElement.querySelector('.cr-status').textContent.trim()).toBe('REJECTED');
 	});
+
+	it('approve CR when button pressed', async () => {
+		const fixture = await render(users.approver, 'CR-1');
+		fixture.nativeElement.querySelector('.cr-actions__approve').click();
+		await flush();
+		fixture.detectChanges();
+		expect(fixture.componentInstance.actionError).toBeUndefined();
+		await flush();
+		fixture.detectChanges();
+		expect(fixture.nativeElement.querySelector('.cr-status').textContent.trim()).toBe('APPROVED');
+	});
 });
