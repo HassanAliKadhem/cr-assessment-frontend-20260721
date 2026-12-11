@@ -1,8 +1,5 @@
 # Implementation Notes
 
-> Fill this in as part of your submission. 1–2 pages, bullet points are fine. Delete these
-> instructions before submitting.
-
 ## 1. What I changed
 - Bug fixes:
 I noticed a bug in the application, when I clicked on a CR in the list, the details section on the right didn't update. The list item were calling the function to update the state, it was using an EventEmitter<String>. But, the details component was not calling its load function again to get the details of the new selected CR. I used ngOnChanges() function built into Angular, which is called whenever a change is detected. I check if the change was the CR id and call the load() function to get the new details.
@@ -41,18 +38,19 @@ template. -->
 -
 
 ## 3. Invariants I keep
-<!-- Which properties the UI guarantees, and where in the component/template each is enforced. -->
-
 | Invariant | How / where |
 |---|---|
+| rejected CR always has reason | The reject button is disabled if the reason textfield is empty |
+| Only pending_approval can be updated | Approve and reject buttons are disabled for different statuses |
+| Only users with approve policy can approve and reject | Approve and reject buttons are disabled based on the user's policy |
+| Timeline is ordered chronologically | the array is sorted before being rendered to the DOM |
+
 
 ## 4. Testing strategy
 - I added tests for all my changes. I tested the approve buttons with the fail and the slow version. I tested that error and loading messages show correctly
 - I focused on testing by using the DOM elements to make sure they are also working and not just the functions
 
 ## 5. Assumptions
-<!-- Where the requirements left room for interpretation, the calls you made and why. -->
-
 - I chose to add extra buttons in the CR details to test the API fail and slow API responses
 - I chose to use the existing <p> to show the API fail error message, and I added a second tag for the loading indicator for the slow API responses
 - Also there were no instructions about the bug with the CR list. I fixed it.
