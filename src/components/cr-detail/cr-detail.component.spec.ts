@@ -66,4 +66,39 @@ describe('CrDetailComponent', () => {
 		fixture.detectChanges();
 		expect(fixture.nativeElement.querySelector('.cr-status').textContent.trim()).toBe('APPROVED');
 	});
+
+	it('approve CR when slow button pressed', async () => {
+		const fixture = await render(users.approver, 'CR-1');
+		fixture.nativeElement.querySelectorAll('.cr-actions__approve')[2].click();
+		await flush();
+		fixture.detectChanges();
+		expect(fixture.componentInstance.actionError).toBeUndefined();
+		expect(fixture.nativeElement.querySelector('.cr-actions__loading')).toBeDefined();
+		await flush();
+		fixture.detectChanges();
+		await new Promise(r => setTimeout(r, 7000));
+		await flush();
+		fixture.detectChanges();
+		expect(fixture.nativeElement.querySelector('.cr-status').textContent.trim()).toBe('APPROVED');
+	}, 10000);
+
+	it('rejects with loading text when slow', async () => {
+		const fixture = await render(users.approver, 'CR-1');
+		fixture.nativeElement.querySelector('.cr-actions__reason').value = 'Not approved';
+		fixture.nativeElement.querySelector('.cr-actions__reason').dispatchEvent(new Event('input', { bubbles: true }));
+		fixture.detectChanges();
+		await flush();
+		fixture.detectChanges();
+		fixture.nativeElement.querySelectorAll('.cr-actions__reject-btn')[2].click();
+		await flush();
+		fixture.detectChanges();
+		expect(fixture.componentInstance.actionError).toBeUndefined();
+		expect(fixture.nativeElement.querySelector('.cr-actions__loading')).toBeDefined();
+		await flush();
+		fixture.detectChanges();
+		await new Promise(r => setTimeout(r, 7000));
+		await flush();
+		fixture.detectChanges();
+		expect(fixture.nativeElement.querySelector('.cr-status').textContent.trim()).toBe('REJECTED');
+	}, 10000);
 });
